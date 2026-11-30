@@ -1,0 +1,3 @@
+IFM.page('drills', String.raw`<header class="page-header"><span class="eyebrow">EXAM PREP</span><h2>Calculation drills</h2><p class="summary">Fresh numbers every time. Type an answer for each step and check it. Use Hint for the formula and Show working for the full solution laid out the way to write it in the exam.</p></header>
+<div class="callout"><p><strong>How answers are marked.</strong> Rates to 4 decimal places (±0.0005). Money within 0.1% (you can round as you go). Percentages to 2 decimal places, typed as a percentage, e.g. <code>7.12</code>. Currency symbols and commas are fine: <code>RM4,982,000</code>.</p></div>
+<div class="drills-root"></div>`);

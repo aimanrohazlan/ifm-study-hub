@@ -1,0 +1,18 @@
+IFM.page('ch7-subjective', String.raw`<header class="page-header"><span class="eyebrow">CH7 · SUBJECTIVE EXAM PREP</span><h2>Exposure and country risk: exam-style questions</h2><p class="summary">Based on the style of the Sept 2025 Q5 and May 2024 Q4–Q5.</p></header>
+
+<div class="q-block">
+<h3>Question 1 <span class="badge">20 marks</span></h3>
+<div class="part"><p><strong>(a)</strong> Discuss the relevance of an MNC's exposure to exchange-rate risk in terms of (i) transaction, (ii) economic and (iii) translation exposure. <span class="badge">12 marks</span></p>
+<button class="reveal">Model answer</button><div class="reveal-body">
+<p><strong>(i) Transaction (4):</strong> the sensitivity of contracted foreign-currency cash flows to exchange-rate changes before settlement, e.g. a USD receivable losing RM value if the USD depreciates. It is relevant because it directly affects cash and profit margins; it can be hedged with forwards, futures, options or money-market hedges.</p>
+<p><strong>(ii) Economic (4):</strong> the effect of unexpected exchange-rate changes on the present value of future operating cash flows, through competitiveness, prices and volumes. It is relevant because it determines long-run firm value, even for firms without foreign transactions; it is managed through operational hedging (diversified production, sourcing, pricing).</p>
+<p><strong>(iii) Translation (4):</strong> the change in consolidated financial statements when a foreign subsidiary's accounts are translated into the parent's currency. It affects reported earnings and ratios but not cash; it can be balance-sheet hedged, though many firms leave it unhedged.</p></div></div>
+<div class="part"><p><strong>(b)</strong> Discuss how country risk analysis can be incorporated into the international capital budgeting process. <span class="badge">8 marks</span></p>
+<button class="reveal">Model answer</button><div class="reveal-body"><p>Assess the political and financial risk factors (checklists, Delphi, quantitative models) to form a country-risk rating (2). Then either <strong>raise the discount rate</strong> with a country-risk premium (2), or <strong>adjust cash flows</strong> for specific events such as expropriation, blocked funds or tax changes, weighting scenarios by probability to compute an expected NPV (2). Use sensitivity and scenario analysis to see how robust the NPV is, then accept, reject, or restructure (joint venture, local financing, insurance) (2).</p></div></div>
+</div>
+
+<div class="q-block">
+<h3>Question 2 <span class="badge">10 marks</span></h3>
+<p>Analysts estimate a foreign project's NPV at RM1.19m using a 10% discount rate but note they have not accounted for country risk. They argue the project should be accepted because "even a risk-adjusted NPV would be positive".</p>
+<button class="reveal">Model answer</button><div class="reveal-body"><p>The argument is unsupported: the risk-adjusted NPV must actually be estimated. Re-discounting at 18% to reflect country risk gives NPV = RM<span class="num" data-check="-10e6+4.5e6/1.18+4.5e6/1.18**2+4.5e6/1.18**3" data-dp="0">-215,772</span> (assuming an outlay of RM10m and RM4.5m a year for 3 years), which would mean rejection. A 30% risk of year-3 expropriation leaves an NPV of only RM<span class="num" data-check="-10e6+4.5e6/1.1+4.5e6/1.1**2+0.7*4.5e6/1.1**3" data-dp="0">176,559</span>. <strong>Decision:</strong> withhold acceptance until a risk-adjusted analysis (discount-rate or cash-flow adjustment and sensitivity analysis) is complete; consider risk mitigation such as a JV or political-risk insurance.</p></div>
+</div>`);

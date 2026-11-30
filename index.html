@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFM Study Hub · GEB3043 / GFB3043</title>
+  <meta name="description" content="Guided lessons, calculation drills, MCQ checks and mock exams for International Financial Management (GEB3043/GFB3043)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2334d399'%3ERM%3C/text%3E%3C/svg%3E" />
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { var s = JSON.parse(localStorage.getItem('ifm-study-hub-v1') || 'null'); if (s && s.theme) document.documentElement.dataset.theme = s.theme; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/manifest.js"></script>
+  <script defer src="assets/js/fx.js"></script>
+  <script defer src="assets/js/answer.js"></script>
+  <script defer src="assets/js/drills-gen.js"></script>
+  <script defer src="assets/js/drills-ui.js"></script>
+  <script defer src="assets/js/widgets.js"></script>
+  <script defer src="assets/js/mcq.js"></script>
+  <script defer src="assets/js/exam-tools.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation"></aside>
+    <button type="button" class="menu-btn" id="menu-btn" data-action="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+    <div class="scrim" id="scrim" data-action="menu-close" hidden></div>
+    <main class="main" id="main">
+      <div class="content">
+        <div class="topbar"><div class="crumbs" id="crumbs"></div></div>
+        <div id="pages"></div>
+        <div id="page-missing" class="page-missing" hidden></div>
+      </div>
+    </main>
+  </div>
+  <div class="figure-overlay" id="figure-overlay" hidden></div>
+  <noscript><p style="padding:24px">This study hub needs JavaScript to run.</p></noscript>
+</body>
+</html>

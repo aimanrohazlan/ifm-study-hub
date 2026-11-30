@@ -1,0 +1,15 @@
+{
+  "name": "ifm-study-hub",
+  "private": true,
+  "description": "Revision hub for GEB3043/GFB3043 International Financial Management",
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node tools/check-pages.mjs",
+    "slides": "node tools/render-slides.mjs"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.7",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^25.19.0"
+  }
+}
