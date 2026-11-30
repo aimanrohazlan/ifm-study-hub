@@ -4,7 +4,7 @@
 
   IFM.manifest = {
     exam: [
-      { id: 'quick-start', title: 'Quick start' },
+      { id: 'quick-start', title: 'Dashboard' },
       { id: 'focus-map', title: 'Study focus map' },
       { id: 'final-shape', title: 'What the final looks like' },
       { id: 'mock-1', title: 'Mock exam 1' },

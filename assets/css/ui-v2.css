@@ -1,0 +1,96 @@
+/* =====================================================================
+   UI v2 (loaded after main.css): app bar, lesson bar, dashboard,
+   distinct lesson blocks, focus and reduced-motion polish.
+   ===================================================================== */
+:root { --tint: color-mix(in srgb, var(--c) 9%, var(--panel)); --tint-strong: color-mix(in srgb, var(--c) 16%, var(--panel)); }
+
+/* ---- phone app bar (replaces the floating menu button) ---- */
+.appbar { display: none; position: sticky; top: 0; z-index: 35; align-items: center; gap: 10px; height: 56px; padding: 0 10px; background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.appbar .menu-btn { display: inline-flex; align-items: center; justify-content: center; position: static; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.appbar-title { flex: 1; min-width: 0; font-weight: 800; font-size: 15px; color: var(--ink-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- sticky lesson bar (phones only) ---- */
+.lesson-bar { display: none; }
+@media (max-width: 900px) {
+  .app { flex-direction: column; } /* app bar stacks above main instead of squeezing it */
+  .appbar { display: flex; }
+  .lesson-bar:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .lesson-bar a, .lesson-bar button { min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .lesson-bar .lb-prev { background: var(--soft); color: var(--ink); }
+  .lesson-bar .lb-next { background: var(--c); color: #fff; }
+  .lesson-bar .lb-learn { border: 1.5px solid var(--good); background: var(--panel); color: var(--good); }
+  .lesson-bar .lb-learn[aria-pressed="true"] { background: var(--good); color: #fff; }
+  body.has-lesson-bar .content { padding-bottom: 96px; }
+  .nav a, .nav-ch summary { min-height: 44px; display: flex; align-items: center; }
+  .nav-ch summary::after { margin-left: auto; }
+}
+
+/* ---- page header: chapter-tinted band ---- */
+.page-header { border: 1px solid var(--line); border-top: 0; background: linear-gradient(135deg, var(--tint-strong), var(--panel) 70%); position: relative; overflow: hidden; }
+.page-header::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--c); }
+.page-header .eyebrow { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); }
+
+/* ---- distinct lesson blocks: only headers and interactive figures keep shadows ---- */
+.big-story, .concept-tabs, .exam-lens, .quick-check, .card, .scenario, figure.diagram, figure.slide, .callout, .q-block { box-shadow: none; }
+.big-story { background: var(--tint); border: 0; border-left: 5px solid var(--c); font-size: 17px; line-height: 1.7; }
+.concept-tabs { padding: 0; overflow: hidden; }
+.concept-tabs .tabs { margin: 0; padding: 8px; gap: 4px; background: var(--soft); border-bottom: 1px solid var(--line); }
+.concept-tabs .tab { border: 0; background: transparent; color: var(--muted); border-radius: 10px; min-height: 38px; }
+.concept-tabs .tab:hover { color: var(--ink-strong); background: color-mix(in srgb, var(--c) 8%, transparent); }
+.concept-tabs .tab.active { background: var(--panel); color: var(--c); box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+.concept-tabs .tab-panel { padding: 16px 20px 18px; }
+.scenarios { counter-reset: sc; }
+.scenario { counter-increment: sc; background: var(--soft); border: 1px solid transparent; }
+.scenario::before { content: "SCENARIO " counter(sc, upper-alpha); color: var(--c); }
+.exam-lens { background: var(--warn-bg); border: 0; border-left: 5px solid #d97706; }
+.exam-lens::before { color: #b45309; }
+[data-theme="dark"] .exam-lens::before { color: #fbbf24; }
+.quick-check { border: 2px dashed color-mix(in srgb, var(--c) 55%, var(--line)); background: var(--panel); }
+figure.widget { box-shadow: 0 6px 24px rgba(15, 23, 42, .08); }
+h3 { font-size: 19px; }
+
+/* ---- dashboard (Quick start) ---- */
+.dash { display: grid; gap: 16px; margin-bottom: 18px; }
+.dash-top { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.dash-ring { width: 110px; height: 110px; }
+.dash-ring .ring-bg { fill: none; stroke: var(--soft); stroke-width: 10; }
+.dash-ring .ring-fg { fill: none; stroke: var(--good); stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray .6s ease; }
+.dash-ring text { font: 800 22px Inter, sans-serif; fill: var(--ink-strong); }
+.dash-actions { display: grid; gap: 10px; }
+.dash-action { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; text-decoration: none; border: 1px solid var(--line); background: var(--soft); color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
+.dash-action:hover { transform: translateY(-1px); border-color: var(--c); }
+.dash-action.next { background: var(--c); border-color: var(--c); color: #fff; }
+.dash-action .da-label { font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.dash-action .da-title { font-size: 17px; font-weight: 800; }
+.dash-action .da-meta { font-size: 13px; opacity: .85; }
+.dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.ds { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--muted); font-size: 13px; }
+.ds b { font-size: 22px; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+a.ds:hover { border-color: var(--c); }
+.dash-h { margin: 6px 0 0; }
+.dash-h .muted { font-size: 13px; font-weight: 500; }
+.dash-chs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.dash-ch { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 5px solid var(--c); background: var(--panel); text-decoration: none; color: var(--ink); transition: border-color .15s ease; }
+.dash-ch:hover { border-color: var(--c); }
+.dc-n { font-size: 11px; font-weight: 900; color: var(--c); letter-spacing: .06em; }
+.dc-t { font-weight: 700; font-size: 14px; min-width: 0; }
+.dc-c { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dc-bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+.dc-bar span { display: block; height: 100%; background: var(--c); border-radius: 6px; }
+.dash-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.dash-quick a { padding: 9px 14px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 14px; color: var(--ink); }
+.dash-quick a:hover { border-color: var(--c); color: var(--c); }
+details.guide > summary { cursor: pointer; font-weight: 800; color: var(--ink-strong); }
+@media (max-width: 600px) {
+  .dash-top { grid-template-columns: 1fr; justify-items: center; }
+  .dash-actions { width: 100%; }
+  .dash-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- interaction polish: pointer, focus, reduced motion ---- */
+a, button, summary, select, label[for], .tab { cursor: pointer; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--c) 70%, #ffffff); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print { .appbar, .lesson-bar { display: none !important; } }

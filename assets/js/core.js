@@ -4,7 +4,7 @@
   const IFM = root;
 
   const KEY = 'ifm-study-hub-v1';
-  const defaults = () => ({ learned: {}, visited: {}, mcqMiss: {}, drills: {}, focus: {}, theme: null });
+  const defaults = () => ({ learned: {}, visited: {}, mcqMiss: {}, drills: {}, focus: {}, theme: null, last: null });
 
   IFM.store = {
     // Only touch localStorage in a browser (Node 26 warns on its experimental global).

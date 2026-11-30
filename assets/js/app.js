@@ -11,6 +11,8 @@
   const flow = pages.filter(p => p.kind !== 'exam'); // prev/next order through chapters
   const hooks = IFM._hooks;
   IFM.byId = id => byId[id];
+  /** Study order recommended on Quick start: the Week 10 case first. */
+  IFM.studyOrder = [6, 4, 3, 5, 2, 1, 7];
 
   // ---------- lazy loading ----------
   const loads = {};
@@ -58,10 +60,32 @@
     $('#pages').innerHTML = pages.map(p => `<section class="page-section" id="sec-${p.id}" data-page="${p.id}" hidden></section>`).join('');
   }
 
-  function crumbs(p) {
-    if (p.kind === 'exam') return 'EXAM PREP';
-    const ch = IFM.chapter(p.chapter);
-    return `CH${ch.n} · ${esc(ch.title)}`;
+  function appTitle(p) {
+    return p.kind === 'lesson' || p.kind === 'exam' ? p.title : `CH${p.chapter} · ${p.title}`;
+  }
+
+  /** Sticky prev / learned / next bar for lessons (shown on phones by CSS). */
+  function lessonBar(p) {
+    const bar = $('#lesson-bar');
+    if (!p || p.kind !== 'lesson') { bar.hidden = true; document.body.classList.remove('has-lesson-bar'); return; }
+    const i = flow.findIndex(x => x.id === p.id), prev = flow[i - 1], next = flow[i + 1];
+    const learned = !!IFM.store.get('learned.' + p.id);
+    bar.innerHTML = (prev ? `<a href="#${prev.id}" data-nav="${prev.id}" class="lb-prev" aria-label="Previous: ${esc(prev.title)}">‹ Prev</a>` : '<span class="lb-prev"></span>') +
+      `<button type="button" class="lb-learn" data-action="learned" data-page="${p.id}" aria-pressed="${learned}">${learned ? '✓ Learned' : 'Mark learned'}</button>` +
+      (next ? `<a href="#${next.id}" data-nav="${next.id}" class="lb-next" aria-label="Next: ${esc(next.title)}">Next ›</a>` : '<span class="lb-next"></span>');
+    bar.hidden = false;
+    document.body.classList.add('has-lesson-bar');
+  }
+  /** Keep the footer button and the lesson-bar button in step. */
+  function syncLearned(id) {
+    const on = !!IFM.store.get('learned.' + id);
+    $$('[data-action="learned"]').forEach(b => {
+      const sec = b.closest('.page-section');
+      const owner = b.dataset.page || (sec && sec.dataset.page);
+      if (owner !== id) return;
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '✓ Learned' : (b.classList.contains('lb-learn') ? 'Mark learned' : 'Mark as learned');
+    });
   }
 
   function lessonFooter(p) {
@@ -122,8 +146,9 @@
     const missing = $('#page-missing');
     if (!p) {
       missing.hidden = false;
-      missing.innerHTML = `<h2>Page not found</h2><p>There is no page called “${esc(id)}”.</p><p><a href="#quick-start" data-nav="quick-start">Go to Quick start →</a></p>`;
-      $('#crumbs').textContent = '';
+      missing.innerHTML = `<h2>Page not found</h2><p>There is no page called “${esc(id)}”.</p><p><a href="#quick-start" data-nav="quick-start">Go to the dashboard →</a></p>`;
+      $('#appbar-title').textContent = 'Page not found';
+      lessonBar(null);
       current = null;
       window.__rendered = id;
       return;
@@ -133,7 +158,10 @@
     const sec = $('#sec-' + id);
     sec.hidden = false;
     document.documentElement.style.setProperty('--c', p.chapter ? IFM.chapter(p.chapter).color : '#0f766e');
-    $('#crumbs').innerHTML = crumbs(p);
+    $('#appbar-title').textContent = appTitle(p);
+    document.title = p.title + ' · IFM Study Hub';
+    lessonBar(p);
+    if (p.kind === 'lesson') IFM.store.set('last', id);
     $$('#sidebar a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === id));
     if (p.chapter) { const d = $(`#sidebar details[data-ch="${p.chapter}"]`); if (d) d.open = true; }
 
@@ -185,10 +213,9 @@
       updateProgress(); route();
     },
     learned(btn) {
-      const id = btn.closest('.page-section').dataset.page;
-      const now = !IFM.store.get('learned.' + id);
-      IFM.store.set('learned.' + id, now || undefined);
-      btn.setAttribute('aria-pressed', now); btn.textContent = now ? '✓ Learned' : 'Mark as learned';
+      const id = btn.dataset.page || btn.closest('.page-section').dataset.page;
+      IFM.store.set('learned.' + id, !IFM.store.get('learned.' + id) || undefined);
+      syncLearned(id);
       updateProgress();
     },
     menu() { $('#sidebar').classList.contains('open') ? closeMenu() : openMenu(); },

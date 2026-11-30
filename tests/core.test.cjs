@@ -15,7 +15,7 @@ function fresh(storage) {
 test('store survives a storage that throws (private mode)', () => {
   const s = fresh({ getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } });
   const st = s.load();
-  assert.deepEqual(Object.keys(st).sort(), ['drills', 'focus', 'learned', 'mcqMiss', 'theme', 'visited']);
+  assert.deepEqual(Object.keys(st).sort(), ['drills', 'focus', 'last', 'learned', 'mcqMiss', 'theme', 'visited']);
   assert.doesNotThrow(() => s.set('learned.ch4-cia', true));
   assert.equal(s.get('learned.ch4-cia'), true);
 });
