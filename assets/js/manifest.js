@@ -7,6 +7,7 @@
       { id: 'quick-start', title: 'Dashboard' },
       { id: 'focus-map', title: 'Study focus map' },
       { id: 'final-shape', title: 'What the final looks like' },
+      { id: 'refresher', title: 'Confirmed: currency risk refresher' },
       { id: 'mock-1', title: 'Mock exam 1' },
       { id: 'mock-2', title: 'Mock exam 2' },
       { id: 'mock-3', title: 'Mock exam 3' },

@@ -109,7 +109,7 @@
       <h3 class="dash-h">Chapters <span class="muted">in recommended order</span></h3>
       <div class="dash-chs">${chCards}</div>
       <h3 class="dash-h">Shortcuts</h3>
-      <div class="dash-quick"><a href="#drills:d15" data-drill="d15">Week 10 chained drill</a><a href="#drills:d16" data-drill="d16">Break-even borrowing drill</a><a href="#mock-1" data-nav="mock-1">Mock exam 1</a><a href="#formulas" data-nav="formulas">Formula sheet</a><a href="#final-shape" data-nav="final-shape">What the final looks like</a></div>
+      <div class="dash-quick"><a href="#refresher" data-nav="refresher">Confirmed: currency risk refresher</a><a href="#drills:d15" data-drill="d15">Week 10 chained drill</a><a href="#drills:d16" data-drill="d16">Break-even borrowing drill</a><a href="#mock-1" data-nav="mock-1">Mock exam 1</a><a href="#formulas" data-nav="formulas">Formula sheet</a><a href="#final-shape" data-nav="final-shape">What the final looks like</a></div>
     </div>`;
   }
 
