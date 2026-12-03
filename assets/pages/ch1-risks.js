@@ -1,4 +1,4 @@
-IFM.page('ch1-risks', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 4 OF 5</span><h2>International risks and the value of the MNC</h2><p class="summary">Exchange-rate, political, economic and other risks affect an MNC's expected cash flows and its required rate of return, and therefore its value.</p></header>
+IFM.page('ch1-risks', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 4 OF 4</span><h2>International risks and the value of the MNC</h2><p class="summary">Exchange-rate, political, economic and other risks affect an MNC's expected cash flows and its required rate of return, and therefore its value.</p></header>
 
 <section class="big-story">
 <p>An MNC's value is the present value of its expected cash flows, converted into the home currency. Unfavourable economic or political conditions abroad hit that value twice: <strong>cash flows fall</strong> (lower demand, higher costs, blocked funds, a weaker foreign currency) and the <strong>required return rises</strong> (investors demand a higher risk premium). Lower numerator, higher denominator, lower value.</p>

@@ -1,4 +1,4 @@
-IFM.page('ch2-current', String.raw`<header class="page-header"><span class="eyebrow">CH2 · LESSON 3 OF 6</span><h2>Current-account calculations and the J-curve</h2><p class="summary">Compute trade, services and current-account balances, then explain how a currency depreciation affects the trade balance, including why it may worsen before it improves.</p></header>
+IFM.page('ch2-current', String.raw`<header class="page-header"><span class="eyebrow">CH2 · LESSON 3 OF 5</span><h2>Current-account calculations and the J-curve</h2><p class="summary">Compute trade, services and current-account balances, then explain how a currency depreciation affects the trade balance, including why it may worsen before it improves.</p></header>
 
 <section class="big-story">
 <p>When the ringgit weakens from RM4.00 to RM4.50 per USD, Malaysian goods become cheaper for foreign buyers and imports become dearer for Malaysians. The trade balance <em>should</em> improve, but not immediately. Contracts are already signed and buyers take time to switch, so at first Malaysia simply pays more ringgit for the same imports. The balance dips, then recovers: a <strong>J-curve</strong>.</p>

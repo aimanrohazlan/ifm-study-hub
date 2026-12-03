@@ -63,7 +63,7 @@ test('lesson footer: prev/next from manifest and Mark as learned updates progres
   await page.click('#sec-ch4-irp [data-action="learned"]');
   const afterText = await page.$eval('#overall-progress', el => el.textContent);
   assert.notEqual(before, afterText);
-  assert.match(afterText, /1 \/ 38/);
+  assert.match(afterText, /1 \/ 36/);
   await page.click('#sec-ch4-irp [data-action="learned"]');
   await page.close();
 });

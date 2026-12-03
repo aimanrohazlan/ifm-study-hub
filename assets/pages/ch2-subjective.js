@@ -26,8 +26,8 @@ IFM.page('ch2-subjective', String.raw`<header class="page-header"><span class="e
 <div class="part"><p><strong>(b)</strong> Explain the effects on Indonesia in terms of borrowing rates, employment, capital account and standard of living. <span class="badge">8 marks</span></p>
 <button class="reveal">Model answer</button><div class="reveal-body"><p><strong>Borrowing rates:</strong> rise as domestic liquidity contracts. <strong>Employment:</strong> falls as investment and expansion slow. <strong>Capital/financial account:</strong> moves into deficit from net outflows; the rupiah depreciates. <strong>Standard of living:</strong> declines through weaker growth, higher import prices and fewer jobs.</p>
 <p class="muted"><strong>Marking guide:</strong> 2 marks each.</p></div></div>
-<div class="part"><p><strong>(c)</strong> Discuss, with an example, the pegged currency system. <span class="badge">4 marks</span></p>
-<button class="reveal">Model answer</button><div class="reveal-body"><p>Under a peg the central bank fixes its currency to an anchor currency and stands ready to buy or sell reserves to maintain the rate. Example: Malaysia pegged the ringgit at RM3.80/USD from September 1998 to July 2005, with capital controls. Benefit: exchange-rate certainty for trade. Cost: loss of monetary independence and exposure to speculative attacks if reserves are inadequate.</p></div></div>
+<div class="part"><p><strong>(c)</strong> Explain how Bank Negara Malaysia could use the official reserve account to limit an excessive appreciation of the ringgit. <span class="badge">4 marks</span></p>
+<button class="reveal">Model answer</button><div class="reveal-body"><p>BNM can intervene in the foreign-exchange market by <strong>buying foreign currency and selling ringgit</strong>, which adds to official reserve assets and increases the supply of ringgit, moderating its appreciation. The transactions are recorded in the official reserve account. To stop the extra ringgit liquidity fuelling inflation, BNM can absorb it (sterilised intervention).</p></div></div>
 </div>
 
 <div class="q-block">

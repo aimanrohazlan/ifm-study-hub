@@ -1,4 +1,4 @@
-IFM.page('ch1-mnc', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 1 OF 5</span><h2>What a multinational corporation is, and what its finance manager decides</h2><p class="summary">An MNC operates across national borders. Its financial manager makes the usual investment, financing and risk decisions, now across currencies and countries, with the goal of maximising shareholder value.</p></header>
+IFM.page('ch1-mnc', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 1 OF 4</span><h2>What a multinational corporation is, and what its finance manager decides</h2><p class="summary">An MNC operates across national borders. Its financial manager makes the usual investment, financing and risk decisions, now across currencies and countries, with the goal of maximising shareholder value.</p></header>
 
 <section class="big-story">
 <p>A Malaysian company sells in Malaysia and Singapore. It receives SGD, pays some suppliers in USD and reports its accounts in RM. Suddenly every decision has a currency dimension: if the SGD falls from RM3.40 to RM3.30, every SGD100,000 of sales is worth RM<span class="num" data-check="100000*(3.40-3.30)" data-dp="0">10,000</span> less. That is the essence of <strong>international</strong> financial management: the same goal of creating value, with extra layers of risk and opportunity.</p>
@@ -25,7 +25,7 @@ IFM.page('ch1-mnc', String.raw`<header class="page-header"><span class="eyebrow"
 <tr><td>Expanded opportunity set</td><td>Access to more markets, lower-cost inputs and global capital, with diversification benefits</td></tr></table>
 </div>
 <div class="tab-panel" data-panel="goal">
-<p>The primary goal is <strong>shareholder-wealth maximisation</strong>: maximise the value of the firm for its owners, subject to legal and ethical constraints. A stakeholder view (employees, suppliers, communities) is common in some countries; good governance aligns managers with these goals (Lesson 5).</p>
+<p>The primary goal is <strong>shareholder-wealth maximisation</strong>: maximise the value of the firm for its owners, subject to legal and ethical constraints. A stakeholder view (employees, suppliers, communities) is common in some countries.</p>
 </div>
 </section>
 

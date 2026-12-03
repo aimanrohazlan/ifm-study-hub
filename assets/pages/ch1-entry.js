@@ -1,4 +1,4 @@
-IFM.page('ch1-entry', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 3 OF 5</span><h2>Ways to enter foreign markets</h2><p class="summary">From exporting to building a new foreign subsidiary: as foreign presence grows, capital at risk, control, complexity and currency exposure all increase.</p></header>
+IFM.page('ch1-entry', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 3 OF 4</span><h2>Ways to enter foreign markets</h2><p class="summary">From exporting to building a new foreign subsidiary: as foreign presence grows, capital at risk, control, complexity and currency exposure all increase.</p></header>
 
 <section class="big-story">
 <p>A young Malaysian restaurant brand wants to go abroad but lacks international experience. It doesn't have to build restaurants overseas on day one. It can start small with <strong>exporting</strong> its sauces, then <strong>franchise</strong> its brand to local partners, form a <strong>joint venture</strong>, and only later <strong>acquire</strong> or <strong>build</strong> its own subsidiaries. Each step brings more control and more risk.</p>

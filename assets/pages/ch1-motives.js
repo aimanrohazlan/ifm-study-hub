@@ -1,4 +1,4 @@
-IFM.page('ch1-motives', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 2 OF 5</span><h2>Why firms go international</h2><p class="summary">Firms expand abroad to reach markets, secure resources, lower costs, gain knowledge and diversify. Three classic theories explain why.</p></header>
+IFM.page('ch1-motives', String.raw`<header class="page-header"><span class="eyebrow">CH1 · LESSON 2 OF 4</span><h2>Why firms go international</h2><p class="summary">Firms expand abroad to reach markets, secure resources, lower costs, gain knowledge and diversify. Three classic theories explain why.</p></header>
 
 <section class="big-story">
 <p>A Malaysian food company has saturated its home market and holds patented low-cost processing machines. Malaysia's limited resources cap its growth. Going abroad lets it <strong>sell to more customers</strong>, <strong>exploit its technology advantage</strong> where competitors lack it, and <strong>source inputs</strong> more cheaply. The question is <em>why</em>, and the exam expects named motives and theories.</p>

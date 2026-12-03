@@ -9,7 +9,7 @@ test('dashboard: stats, next-up follows the recommended order, continue points t
   await page.evaluate(() => { IFM.store.reset(); });
   await page.reload({ waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('#sec-quick-start .dash'));
-  assert.match(await page.$eval('#sec-quick-start .dash-stats', el => el.textContent), /0\s*\/\s*38/);
+  assert.match(await page.$eval('#sec-quick-start .dash-stats', el => el.textContent), /0\s*\/\s*36/);
   assert.equal(await page.$eval('#sec-quick-start [data-dash="next"]', el => el.dataset.nav), 'ch6-case');
   assert.equal(await page.$('#sec-quick-start [data-dash="continue"]'), null);
   assert.equal(await page.$$eval('#sec-quick-start .dash-ch', els => els.length), 7);
@@ -19,7 +19,7 @@ test('dashboard: stats, next-up follows the recommended order, continue points t
   await go(page, 'quick-start');
   assert.equal(await page.$eval('#sec-quick-start [data-dash="next"]', el => el.dataset.nav), 'ch6-why-forecast');
   assert.equal(await page.$eval('#sec-quick-start [data-dash="continue"]', el => el.dataset.nav), 'ch4-cia');
-  assert.match(await page.$eval('#sec-quick-start .dash-stats', el => el.textContent), /1\s*\/\s*38/);
+  assert.match(await page.$eval('#sec-quick-start .dash-stats', el => el.textContent), /1\s*\/\s*36/);
   assert.deepEqual(errors, []);
   await page.evaluate(() => IFM.store.reset());
   await page.close();

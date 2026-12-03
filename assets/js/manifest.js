@@ -23,15 +23,13 @@
         { id: 'ch1-motives', title: 'Why go international' },
         { id: 'ch1-entry', title: 'Ways to enter foreign markets' },
         { id: 'ch1-risks', title: 'Risks and firm value' },
-        { id: 'ch1-governance', title: 'Governance and the agency problem' },
       ] },
-      { n: 2, title: 'Flow of funds & monetary system', color: '#0891b2', lessons: [
+      { n: 2, title: 'International flow of funds', color: '#0891b2', lessons: [
         { id: 'ch2-bop', title: 'BOP and double entry' },
         { id: 'ch2-accounts', title: 'The four BOP accounts' },
         { id: 'ch2-current', title: 'Current account and the J-curve' },
         { id: 'ch2-policy', title: "Rates, inflation and BNM's tools" },
         { id: 'ch2-flows', title: 'Flow of funds between countries' },
-        { id: 'ch2-system', title: 'Monetary system and currency crises' },
       ] },
       { n: 3, title: 'FX & international markets', color: '#7c3aed', lessons: [
         { id: 'ch3-quotes', title: 'Reading a quote' },
@@ -39,7 +37,7 @@
         { id: 'ch3-market', title: 'Market, participants and transactions' },
         { id: 'ch3-cross', title: 'Cross rates' },
         { id: 'ch3-arbitrage', title: 'Locational and triangular arbitrage' },
-        { id: 'ch3-money', title: 'Eurocurrency and international banking' },
+        { id: 'ch3-money', title: 'Eurocurrency and the money market' },
         { id: 'ch3-bonds-equity', title: 'Bond and equity markets' },
       ] },
       { n: 4, title: 'International parity', color: '#059669', lessons: [

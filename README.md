@@ -26,7 +26,7 @@ assets/js/widgets.js       8 interactive widgets
 assets/js/mcq.js           MCQ runner; banks in assets/data/mcq/
 assets/js/exam-tools.js    focus map, formula search, mock timer
 assets/pages/<id>.js       one file per page, loaded only when opened
-assets/img/                rendered lecture slides and textbook figures
+assets/img/                rendered lecture slides
 tools/                     content checker and slide renderers
 tests/                     node:test suites (unit + headless Chrome)
 docs/                      design spec and implementation plan
@@ -42,8 +42,6 @@ npm test             # unit tests + browser tests
 npm run check        # content checker: layout, links, images, finance terminology, every worked number
 npm run slides       # re-render lecture PDFs to assets/img/slides (from ../Study Materials)
 ```
-
-Textbook figures: `C:\ProgramData\anaconda3\python.exe -I tools/extract_pptx_media.py` (needs Pillow).
 
 ### Content rules (enforced by `npm run check`)
 

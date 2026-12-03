@@ -13,7 +13,7 @@ IFM.page('ch3-notes', String.raw`<header class="page-header"><span class="eyebro
 <p>Cross = product or quotient of two USD rates so that the USD cancels (EUR/MYR = 1.10 × 4.40 = 4.84). <strong>Triangular arbitrage:</strong> the quoted cross ≠ the implied cross → sell the overvalued currency in the cross market, go round the loop, profit = end − start. <strong>Locational:</strong> buy at one bank's ask, sell at another's higher bid. Arbitrage restores consistency; costs and spreads limit it.</p></div>
 
 <div class="card"><h3>Money and credit markets</h3>
-<p>Eurocurrency = a deposit outside the currency's home country. Eurocredits (syndicated, floating over SOFR/SONIA/€STR), Euronotes (underwritten), Euro-CP (dealer-placed), FRAs. Bank offices: correspondent → representative → branch → subsidiary → offshore centre. Basel capital adequacy.</p></div>
+<p>Eurocurrency = a deposit outside the currency's home country. Eurocredits (syndicated, floating over SOFR/SONIA/€STR), Euronotes (underwritten), Euro-CP (dealer-placed), FRAs.</p></div>
 
 <div class="card"><h3>Bond and equity markets</h3>
 <p>Foreign bond = a foreign issuer in a national market and its currency (Yankee bond); Eurobond = a bond sold outside the currency's home market. Types: straight fixed-rate, FRN, convertible, with warrants, dual-currency. Equity: primary vs secondary; cross-listing and ADRs widen the investor base and liquidity but add disclosure costs.</p></div>`);

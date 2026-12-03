@@ -1,4 +1,4 @@
-IFM.page('ch2-flows', String.raw`<header class="page-header"><span class="eyebrow">CH2 · LESSON 5 OF 6</span><h2>International flow of funds between countries</h2><p class="summary">What drives trade and capital flows, and what happens to the country that receives funds and to the country that loses them. A favourite past-paper scenario.</p></header>
+IFM.page('ch2-flows', String.raw`<header class="page-header"><span class="eyebrow">CH2 · LESSON 5 OF 5</span><h2>International flow of funds between countries</h2><p class="summary">What drives trade and capital flows, and what happens to the country that receives funds and to the country that loses them. A favourite past-paper scenario.</p></header>
 
 <section class="big-story">
 <p>A new government promises stability and higher returns; investors in a neighbouring country liquidate 40% of their holdings and move the money across the border. One country gains a flood of capital, the other loses it. The exam asks you to trace the consequences for <strong>both</strong>: money supply, exchange rate, interest rates, inflation, employment and the BOP accounts.</p>

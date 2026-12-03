@@ -1,4 +1,4 @@
-IFM.page('ch2-accounts', String.raw`<header class="page-header"><span class="eyebrow">CH2 · LESSON 2 OF 6</span><h2>The four BOP accounts</h2><p class="summary">Current, capital, financial and official reserve accounts, plus the statistical discrepancy. Together they satisfy the BOP identity.</p></header>
+IFM.page('ch2-accounts', String.raw`<header class="page-header"><span class="eyebrow">CH2 · LESSON 2 OF 5</span><h2>The four BOP accounts</h2><p class="summary">Current, capital, financial and official reserve accounts, plus the statistical discrepancy. Together they satisfy the BOP identity.</p></header>
 
 <section class="big-story">
 <p>To place a transaction, ask <strong>what is moving</strong>: goods, services and income (current account); special non-produced assets and transfers (capital account); financial assets like shares, bonds and deposits (financial account); or the central bank's reserves (official reserve account).</p>

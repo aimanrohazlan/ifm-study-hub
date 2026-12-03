@@ -40,9 +40,9 @@ test('store.reset clears state', () => {
   assert.equal(fresh(mem).get('focus.3'), undefined);
 });
 
-test('pages(): 38 lessons, 21 chapter pages, 12 exam pages, unique ids', () => {
+test('pages(): 36 lessons, 21 chapter pages, 12 exam pages, unique ids', () => {
   const p = IFM.pages();
-  assert.equal(p.filter(x => x.kind === 'lesson').length, 38);
+  assert.equal(p.filter(x => x.kind === 'lesson').length, 36);
   assert.equal(p.filter(x => ['notes', 'subjective', 'mcq'].includes(x.kind)).length, 21);
   assert.equal(p.filter(x => x.kind === 'exam').length, 12);
   assert.equal(new Set(p.map(x => x.id)).size, p.length);

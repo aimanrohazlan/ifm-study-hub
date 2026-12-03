@@ -1,11 +1,11 @@
-IFM.page('ch3-money', String.raw`<header class="page-header"><span class="eyebrow">CH3 · LESSON 6 OF 7</span><h2>Eurocurrency and international banking</h2><p class="summary">The international money and credit markets: Eurocurrency deposits, Eurocredits, Euronotes and Euro-CP, reference rates, and the offices banks use to operate abroad.</p></header>
+IFM.page('ch3-money', String.raw`<header class="page-header"><span class="eyebrow">CH3 · LESSON 6 OF 7</span><h2>Eurocurrency and the international money market</h2><p class="summary">The international money and credit markets: Eurocurrency deposits, Eurocredits, Euronotes and Euro-CP, and reference rates.</p></header>
 
 <section class="big-story">
 <p>MNCs need short-term cash in many currencies, and banks follow their clients abroad. The result is an offshore banking system: dollars, euros and yen deposited and lent <strong>outside their home countries</strong>, in centres such as London and Singapore. This <strong>Eurocurrency market</strong> is the core of the international money market. It is covered in depth in <a data-nav="ch6-eurocurrency">CH6 Lesson 4</a>; here we place it among the other international markets.</p>
 </section>
 
 <section class="concept-tabs">
-<div class="tabs" role="tablist"><button class="tab" data-tab="ec">Eurocurrency</button><button class="tab" data-tab="inst">Instruments</button><button class="tab" data-tab="bank">Banking offices</button></div>
+<div class="tabs" role="tablist"><button class="tab" data-tab="ec">Eurocurrency</button><button class="tab" data-tab="inst">Instruments</button></div>
 <div class="tab-panel" data-panel="ec">
 <p><strong>Eurocurrency:</strong> a time deposit in a bank located outside the country that issued the currency. It operates as an external system parallel to the domestic one. Reference rates: LIBOR → SOFR (USD), SONIA (GBP), €STR (EUR), SARON (CHF), TONAR (JPY), all based on actual overnight transactions.</p>
 </div>
@@ -15,11 +15,6 @@ IFM.page('ch3-money', String.raw`<header class="page-header"><span class="eyebro
 <tr><td>Money</td><td>Euronote</td><td>Short-term note issued at a discount under a bank underwriting facility (3–6 months)</td></tr>
 <tr><td>Money</td><td>Euro-commercial paper</td><td>Unsecured promissory note, dealer-placed, no underwriting (1–6 months)</td></tr>
 <tr><td>Money</td><td>Forward rate agreement</td><td>Interbank contract fixing an interest rate on a future notional deposit</td></tr></table>
-</div>
-<div class="tab-panel" data-panel="bank">
-<p>Reasons for international banking: low marginal cost of serving existing clients abroad, knowledge advantage, home-client reputation, regulatory advantages, wholesale defensive strategy, and growth.</p>
-<p>Office types, from least to most commitment: <strong>correspondent bank</strong> (account relationship) → <strong>representative office</strong> (no deposits or loans) → <strong>foreign branch</strong> (full service, part of the parent) → <strong>subsidiary / affiliate bank</strong> (locally incorporated) → <strong>offshore banking centre</strong>.</p>
-<p><strong>Capital adequacy:</strong> the Basel accords set minimum bank capital relative to risk-weighted assets.</p>
 </div>
 </section>
 
@@ -34,7 +29,7 @@ IFM.page('ch3-money', String.raw`<header class="page-header"><span class="eyebro
 <figcaption>This lesson covers the money and credit markets (bold).</figcaption></figure>
 
 <section class="scenarios">
-<div class="scenario"><h4>A Malaysian bank opens an office in London that only gathers information and refers clients. Type?</h4><button class="reveal">Show</button><div class="reveal-body">A <strong>representative office</strong>: it cannot accept deposits or make loans.</div></div>
+<div class="scenario"><h4>Is a USD deposit held in a Kuala Lumpur bank a Eurocurrency?</h4><button class="reveal">Show</button><div class="reveal-body">Yes. The USD is held outside the United States, so it is a Eurodollar deposit.</div></div>
 <div class="scenario"><h4>Euronote vs Euro-CP: which has a bank standing behind the issue?</h4><button class="reveal">Show</button><div class="reveal-body">The Euronote, via the underwriting facility. Euro-CP is placed by dealers without underwriting.</div></div>
 </section>
 
