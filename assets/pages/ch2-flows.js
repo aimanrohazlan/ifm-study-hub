@@ -6,7 +6,7 @@ IFM.page('ch2-flows', String.raw`<header class="page-header"><span class="eyebro
 
 <section class="concept-tabs">
 <div class="tabs" role="tablist"><button class="tab" data-tab="f">What drives flows</button><button class="tab" data-tab="in">Receiving country</button><button class="tab" data-tab="out">Losing country</button></div>
-<div class="tab-panel" data-panel="f">
+<div class="tab-panel" data-panel="f"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <table><tr><th>Trade flows</th><th>Capital flows</th></tr>
 <tr><td>Relative inflation</td><td>Interest-rate differentials</td></tr>
 <tr><td>National income</td><td>Expected exchange-rate movements</td></tr>

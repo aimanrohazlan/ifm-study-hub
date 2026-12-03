@@ -9,7 +9,7 @@ IFM.page('ch5-options', String.raw`<header class="page-header"><span class="eyeb
 <div class="tab-panel" data-panel="t">
 <table><tr><th></th><th>Call</th><th>Put</th></tr>
 <tr><td>Buyer (long)</td><td>Right to <strong>buy</strong> the currency at the strike</td><td>Right to <strong>sell</strong> the currency at the strike</td></tr>
-<tr><td>Writer (short)</td><td>Obligation to sell if exercised</td><td>Obligation to buy if exercised</td></tr>
+<tr><td>Writer (short) <span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></td><td>Obligation to sell if exercised</td><td>Obligation to buy if exercised</td></tr>
 <tr><td>Exercised when</td><td>spot &gt; strike (in the money)</td><td>spot &lt; strike</td></tr></table>
 <p>American options can be exercised any time before expiry; European only at expiry.</p>
 </div>
@@ -24,7 +24,7 @@ $$\text{Buyer net} = \text{intrinsic} - \text{premium} \qquad \text{Writer net} 
 <p><strong>GoLive:</strong> CNY call, K RM0.66, premium 0.02, spot 0.70, 1,000 units: exercise; net RM<span class="num" data-check="fx.optionOutcome({type:'call',side:'buyer',K:0.66,premium:0.02,spot:0.70,units:1000}).total" data-dp="2">20.00</span>.</p>
 <p><strong>Writer of an AUD put:</strong> K RM3.05, premium 0.15, spot 3.10, 1,000 units: the buyer does not exercise (spot &gt; strike), so the writer keeps RM<span class="num" data-check="fx.optionOutcome({type:'put',side:'writer',K:3.05,premium:0.15,spot:3.10,units:1000}).total" data-dp="2">150.00</span>.</p>
 </div>
-<div class="tab-panel" data-panel="prem">
+<div class="tab-panel" data-panel="prem"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <table><tr><th>Factor (call premium)</th><th>Relationship</th></tr>
 <tr><td>Spot price relative to strike</td><td>Higher spot vs strike → higher call premium</td></tr>
 <tr><td>Time to expiry</td><td>Longer → higher premium (more chance to end in the money)</td></tr>

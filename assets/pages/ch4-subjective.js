@@ -1,7 +1,7 @@
 IFM.page('ch4-subjective', String.raw`<header class="page-header"><span class="eyebrow">CH4 · SUBJECTIVE EXAM PREP</span><h2>International parity: exam-style questions</h2><p class="summary">Original questions modelled on the parity questions that appear in every past paper. Write your answer first, then compare with the model answer and marking guide.</p></header>
 
 <div class="q-block">
-<h3>Question 1 <span class="badge">20 marks</span></h3>
+<h3>Question 1 <span class="badge">20 marks</span></h3><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> Big Mac index.</p>
 <p>The implied purchasing power parity exchange rate from the Big Mac index is <strong>RM3.70/USD</strong>, while the market rate is <strong>RM4.45/USD</strong>.</p>
 <div class="part"><p><strong>(a)</strong> Assess whether the ringgit is undervalued or overvalued against the USD, with supporting calculations. <span class="badge">6 marks</span></p>
 <button class="reveal">Model answer</button><div class="reveal-body">

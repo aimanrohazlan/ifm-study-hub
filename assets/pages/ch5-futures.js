@@ -15,15 +15,15 @@ IFM.page('ch5-futures', String.raw`<header class="page-header"><span class="eyeb
 <tr><td>Flexibility / liquidity</td><td>Flexible but hard to unwind</td><td>Less flexible; easy to offset in a liquid market</td></tr>
 <tr><td>Cost</td><td>Built into the bid–ask spread</td><td>Brokerage commission and margin deposits</td></tr></table>
 </div>
-<div class="tab-panel" data-panel="std">
+<div class="tab-panel" data-panel="std"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <p>Exchange-set features: <strong>contract size</strong> (e.g. GBP62,500, EUR125,000), <strong>delivery months</strong> (March, June, September, December), <strong>delivery date</strong>, <strong>price quotation</strong> and minimum tick, <strong>margin requirements</strong> (initial and maintenance), daily <strong>price limits</strong> and trading hours, and the <strong>clearing house</strong> as counterparty to every trade.</p>
 </div>
 <div class="tab-panel" data-panel="hedge">
 <ul><li><strong>Payable</strong> in foreign currency (importer): <strong>buy</strong> (go long) futures. Gains offset a rise in the foreign currency.</li>
 <li><strong>Receivable</strong> (exporter): <strong>sell</strong> (go short) futures. Gains offset a fall in the foreign currency.</li></ul>
-<p>Contracts needed = exposure ÷ contract size, rounded up for full protection. EUR10,000,000 ÷ 125,000 = <span class="num" data-check="fx.contractsNeeded(10e6,125000)" data-dp="0">80</span> futures; with 62,500-unit options = <span class="num" data-check="fx.contractsNeeded(10e6,62500)" data-dp="0">160</span> options.</p>
+<p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> Contracts needed = exposure ÷ contract size, rounded up for full protection. EUR10,000,000 ÷ 125,000 = <span class="num" data-check="fx.contractsNeeded(10e6,125000)" data-dp="0">80</span> futures; with 62,500-unit options = <span class="num" data-check="fx.contractsNeeded(10e6,62500)" data-dp="0">160</span> options.</p>
 </div>
-<div class="tab-panel" data-panel="mtm">
+<div class="tab-panel" data-panel="mtm"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> Margins and the clearing house go beyond the lecturer's "marked to market daily".</p>
 <p>Each day the clearing house settles the change in the futures price to each margin account. A long GBP62,500 contract that settles at 1.2750 after 1.2700 gains USD<span class="num" data-check="62500*(1.2750-1.2700)" data-dp="2">312.50</span>, credited that day; the short side is debited the same amount. If a margin balance falls below the maintenance level, a <strong>margin call</strong> requires more funds.</p>
 </div>
 </section>

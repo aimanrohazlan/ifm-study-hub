@@ -4,6 +4,8 @@ IFM.page('quick-start', String.raw`<header class="page-header"><span class="eyeb
 
 <div class="callout"><p><strong>The one thing to know:</strong> your lecturer's 15 Study Focus points follow the <a data-nav="ch6-case">Week 10 case</a> step by step. Master that chain first, and track it on the <a data-nav="focus-map">Study focus map</a>.</p></div>
 
+<div class="callout warn"><p><span class="beyond">Beyond lecture slides</span> marks content that is not in your lecturer's slides: topics from past papers, the textbook, or a classmate's exam report. Study it after everything else.</p></div>
+
 <details class="card guide">
 <summary>How to use this hub</summary>
 <h3>Recommended order</h3>

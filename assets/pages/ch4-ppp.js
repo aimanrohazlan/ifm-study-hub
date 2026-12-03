@@ -8,7 +8,7 @@ IFM.page('ch4-ppp', String.raw`<header class="page-header"><span class="eyebrow"
 <div class="tabs" role="tablist"><button class="tab" data-tab="abs">Absolute PPP</button><button class="tab" data-tab="rel">Relative PPP</button><button class="tab" data-tab="w">Worked examples</button><button class="tab" data-tab="cross">Cross-currency</button></div>
 <div class="tab-panel" data-panel="abs">
 $$S = \frac{P_{MY}}{P_{US}}$$
-<p>The exchange rate equals the ratio of price levels of the same basket. <strong>Big Mac index:</strong> if the implied PPP rate is RM3.60/USD but the market rate is RM4.40/USD:</p>
+<p>The exchange rate equals the ratio of price levels of the same basket. <strong>Big Mac index:</strong> <span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> if the implied PPP rate is RM3.60/USD but the market rate is RM4.40/USD:</p>
 $$\frac{3.60 - 4.40}{4.40} = -18.18\%$$
 <p>(<span class="num" data-check="fx.bigMacValuation(3.60,4.40)*100" data-dp="2">-18.18</span>%): the ringgit is <strong>undervalued</strong> against the USD by about 18%. A Big Mac is cheaper in Malaysia after conversion at the market rate.</p>
 </div>

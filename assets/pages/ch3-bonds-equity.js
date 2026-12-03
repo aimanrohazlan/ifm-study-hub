@@ -25,7 +25,7 @@ IFM.page('ch3-bonds-equity', String.raw`<header class="page-header"><span class=
 <div class="tab-panel" data-panel="eq">
 <ul><li><strong>Market characteristics:</strong> capitalisation, liquidity, concentration; primary market (new issues) vs secondary market (trading).</li>
 <li><strong>Cross-listing:</strong> listing shares on a foreign exchange to widen the investor base, increase liquidity, lower the cost of capital and raise the firm's profile, at the cost of disclosure and listing requirements.</li>
-<li><strong>American Depository Receipts (ADRs):</strong> receipts traded in the US representing shares of a foreign firm held by a custodian bank. They trade in USD and settle in the US. <strong>Global registered shares</strong> trade on several exchanges in different currencies.</li>
+<li><strong>American Depository Receipts (ADRs):</strong> <span class="beyond" title="Not in your lecturer's slides. Source: textbook.">Beyond lecture slides · textbook</span> receipts traded in the US representing shares of a foreign firm held by a custodian bank. They trade in USD and settle in the US. <strong>Global registered shares</strong> trade on several exchanges in different currencies.</li>
 <li><strong>Factors affecting international equity returns:</strong> macroeconomic variables, exchange rates, industry factors.</li></ul>
 </div>
 </section>

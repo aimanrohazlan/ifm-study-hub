@@ -5,7 +5,7 @@ IFM.page('ch1-subjective', String.raw`<header class="page-header"><span class="e
 <p><strong>Nasi Emas Berhad</strong> runs a successful chain of Malaysian restaurants and has patented cost-saving cooking equipment. Its domestic market is saturated, and the board has approved resources for international expansion, although management lacks international experience.</p>
 <div class="part"><p><strong>(a)</strong> Describe TWO goals of multinational companies. <span class="badge">4 marks</span></p>
 <button class="reveal">Model answer</button><div class="reveal-body"><p>(1) <strong>Shareholder-wealth maximisation:</strong> making investment, financing and risk decisions that maximise the present value of the firm's cash flows to owners. (2) <strong>Growth and competitive position:</strong> expanding market share and revenue across countries, while considering stakeholders (employees, communities).</p></div></div>
-<div class="part"><p><strong>(b)</strong> Propose FIVE ways Nasi Emas can enter international markets. <span class="badge">10 marks</span></p>
+<div class="part"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> <strong>(b)</strong> Propose FIVE ways Nasi Emas can enter international markets. <span class="badge">10 marks</span></p>
 <button class="reveal">Model answer</button><div class="reveal-body"><p>(1) <strong>Export</strong> packaged sauces and products: low capital, tests demand. (2) <strong>Licensing</strong> its patented equipment to foreign food firms for royalties. (3) <strong>Franchising</strong> the restaurant brand to local operators, who provide capital and local knowledge. (4) <strong>Joint venture</strong> with a local partner to share risk and navigate regulations. (5) <strong>Acquisition</strong> of an existing foreign chain, or a <strong>new subsidiary</strong> once experience is gained: full control but the highest commitment. Given its inexperience, franchising or a JV is a sensible first step.</p>
 <p class="muted"><strong>Marking guide:</strong> 2 marks per mode (explanation + application).</p></div></div>
 <div class="part"><p><strong>(c)</strong> Other than currency risk, explain THREE risks it will face, with examples. <span class="badge">6 marks</span></p>
@@ -21,7 +21,7 @@ IFM.page('ch1-subjective', String.raw`<header class="page-header"><span class="e
 </div>
 
 <div class="q-block">
-<h3>Question 3 <span class="badge">6 marks</span></h3>
+<h3>Question 3 <span class="badge">6 marks</span> <span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></h3>
 <p>Explain THREE strategic motives that drive a company to invest abroad and become an MNC.</p>
 <button class="reveal">Model answer</button><div class="reveal-body"><p>(1) <strong>Market-seeking:</strong> serve new customers when the home market is saturated. (2) <strong>Resource-seeking:</strong> secure raw materials or energy unavailable at home. (3) <strong>Efficiency-seeking:</strong> lower production costs by locating where labour or land is cheaper. (Also knowledge-seeking: acquire technology and expertise.) Each motive should be tied to an example.</p></div>
 </div>`);

@@ -14,7 +14,7 @@ IFM.page('mock-3', String.raw`<header class="page-header"><span class="eyebrow">
 </div>
 
 <div class="q-block" data-marks="20">
-<h3>Question 2 <span class="badge">20 marks</span></h3>
+<h3>Question 2 <span class="badge">20 marks</span></h3><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> Option writer and premium factors.</p>
 <p>A trader <strong>writes</strong> a call on 20,000 AUD: strike <strong>RM3.40</strong>, premium <strong>RM0.05</strong>. Separately, an investor <strong>buys</strong> a put on CHF62,500 with strike <strong>USD0.58</strong> per CHF and premium <strong>USD0.015</strong> per CHF.</p>
 <div class="part" data-marks="6"><p class="pq"><strong>(a)</strong> Describe the payoff graph of the call <em>writer</em>. <span class="badge">6 marks</span></p>
 <details class="answer"><summary>Model answer and marking guide</summary><p>Axes: spot at expiry vs net profit per unit. For spot ≤ 3.40 the line is flat at +0.05 (the premium kept). Above 3.40 it slopes down one-for-one, crossing zero at the break-even 3.45, with unlimited losses as spot rises. It is the mirror image of the buyer's profile.</p></details></div>

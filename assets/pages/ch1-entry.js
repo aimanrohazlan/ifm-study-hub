@@ -6,7 +6,7 @@ IFM.page('ch1-entry', String.raw`<header class="page-header"><span class="eyebro
 
 <section class="concept-tabs">
 <div class="tabs" role="tablist"><button class="tab" data-tab="m">The modes</button><button class="tab" data-tab="tr">Trade-offs</button><button class="tab" data-tab="path">Typical path</button></div>
-<div class="tab-panel" data-panel="m">
+<div class="tab-panel" data-panel="m"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> Licensing, franchising and acquisition go beyond the lecturer's internationalisation path.</p>
 <table><tr><th>Mode</th><th>How it works</th></tr>
 <tr><td><strong>International trade</strong></td><td>Export products or import inputs; lowest commitment</td></tr>
 <tr><td><strong>Licensing</strong></td><td>Sell rights to technology, patents or trademarks for a fee or royalty</td></tr>

@@ -15,7 +15,7 @@
       return `<section class="drill-group" style="--c:${ch.color}"><h3>CH${ch.n} · ${esc(ch.title)}</h3><div class="drill-grid">` + ds.map(d => {
         const s = stats(d.id);
         const sf = d.focus.length ? `<span class="badge">SF ${d.focus.length > 6 ? '1–15' : d.focus.join(', ')}</span>` : '';
-        return `<div class="drill-card"><div class="drill-card-top"><span class="badge">${d.id.toUpperCase()}</span>${sf}</div><h4>${esc(d.title)}</h4>` +
+        return `<div class="drill-card"><div class="drill-card-top"><span class="badge">${d.id.toUpperCase()}</span>${sf}${(d.beyond ? `<span class="beyond" title="Not in your lecturer's slides. Source: ${d.beyond}.">Beyond lecture slides · ${d.beyond}</span>` : '')}</div><h4>${esc(d.title)}</h4>` +
           `<p class="muted small">${s.attempts} attempt${s.attempts === 1 ? '' : 's'} · best streak ${s.best}</p>` +
           `<a class="primary" href="#drills:${d.id}:${newSeed()}">Start →</a></div>`;
       }).join('') + `</div></section>`;
@@ -36,7 +36,7 @@
     const ch = IFM.chapter(d.chapter);
     root.innerHTML = `<div class="drill" data-id="${id}" data-seed="${seed}" style="--c:${ch.color}">` +
       `<div class="drill-top"><a href="#drills" data-nav="drills">← All drills</a><span class="badge">${id.toUpperCase()} · question #${seed}</span></div>` +
-      `<h3>${esc(d.title)}</h3><div class="scenario-text">${m.scenarioHtml}</div>` +
+      `<h3>${esc(d.title)}</h3>${(d.beyond ? `<span class="beyond" title="Not in your lecturer's slides. Source: ${d.beyond}.">Beyond lecture slides · ${d.beyond}</span>` : '')}<div class="scenario-text">${m.scenarioHtml}</div>` +
       `<ol class="steps">${m.steps.map(stepHtml).join('')}</ol>` +
       `<div class="drill-done" aria-live="polite"></div>` +
       `<div class="drill-actions"><button type="button" class="secondary" data-drill-action="working">Show working</button><button type="button" class="primary" data-drill-action="new">New numbers</button></div>` +

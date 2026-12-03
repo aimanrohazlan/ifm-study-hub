@@ -107,3 +107,7 @@ a, button, summary, select, label[for], .tab { cursor: pointer; }
   body.has-lesson-bar .sidebar-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media print { .sidebar-fab { display: none !important; } }
+
+/* ---- "Beyond lecture slides" badge: content not in the lecturer's slides ---- */
+.beyond { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: 800; letter-spacing: .03em; line-height: 1.4; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; white-space: nowrap; }
+[data-theme="dark"] .beyond { background: #3a2e0c; color: #fcd34d; border-color: #92400e; }

@@ -6,7 +6,7 @@ IFM.page('ch1-motives', String.raw`<header class="page-header"><span class="eyeb
 
 <section class="concept-tabs">
 <div class="tabs" role="tablist"><button class="tab" data-tab="s">Strategic motives</button><button class="tab" data-tab="t">Theories</button><button class="tab" data-tab="a">Aims (lecturer list)</button></div>
-<div class="tab-panel" data-panel="s">
+<div class="tab-panel" data-panel="s"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <table><tr><th>Motive</th><th>Meaning</th><th>Example</th></tr>
 <tr><td><strong>Market-seeking</strong></td><td>New customers when the home market is saturated</td><td>A Malaysian F&B chain opening in Indonesia</td></tr>
 <tr><td><strong>Resource-seeking</strong></td><td>Access raw materials or energy</td><td>Petronas upstream assets abroad</td></tr>
@@ -14,7 +14,7 @@ IFM.page('ch1-motives', String.raw`<header class="page-header"><span class="eyeb
 <tr><td><strong>Knowledge-seeking</strong></td><td>Acquire technology, skills, brands</td><td>Buying a European design firm</td></tr>
 <tr><td><strong>Political-safety-seeking</strong></td><td>Locate where operations are less exposed to political risk</td><td>Diversifying away from an unstable host</td></tr></table>
 </div>
-<div class="tab-panel" data-panel="t">
+<div class="tab-panel" data-panel="t"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <ul><li><strong>Theory of comparative advantage:</strong> countries specialise in what they produce relatively efficiently, and trade.</li>
 <li><strong>Imperfect markets theory:</strong> factors of production (labour, land, technology) are immobile, so firms must go to where the resources are.</li>
 <li><strong>Product cycle theory:</strong> firms first produce at home, then export, then set up foreign production as markets mature and competition grows.</li></ul>

@@ -14,7 +14,7 @@ IFM.page('ch3-money', String.raw`<header class="page-header"><span class="eyebro
 <tr><td>Credit</td><td>Eurocredit</td><td>Short- to medium-term bank loan of Eurocurrency; large loans syndicated; floating rate</td></tr>
 <tr><td>Money</td><td>Euronote</td><td>Short-term note issued at a discount under a bank underwriting facility (3–6 months)</td></tr>
 <tr><td>Money</td><td>Euro-commercial paper</td><td>Unsecured promissory note, dealer-placed, no underwriting (1–6 months)</td></tr>
-<tr><td>Money</td><td>Forward rate agreement</td><td>Interbank contract fixing an interest rate on a future notional deposit</td></tr></table>
+<tr><td>Money</td><td>Forward rate agreement <span class="beyond" title="Not in your lecturer's slides. Source: textbook.">Beyond lecture slides · textbook</span></td><td>Interbank contract fixing an interest rate on a future notional deposit</td></tr></table>
 </div>
 </section>
 

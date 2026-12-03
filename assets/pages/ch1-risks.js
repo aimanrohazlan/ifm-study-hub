@@ -15,11 +15,11 @@ IFM.page('ch1-risks', String.raw`<header class="page-header"><span class="eyebro
 <tr><td><strong>Cultural</strong></td><td>Consumer preferences and business practices differ</td></tr>
 <tr><td><strong>Financial market</strong></td><td>Different capital markets, instruments and costs of capital</td></tr></table>
 </div>
-<div class="tab-panel" data-panel="v">
+<div class="tab-panel" data-panel="v"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 $$V = \sum_{t=1}^{n} \frac{\sum_{j} E(CF_{j,t}) \times E(S_{j,t})}{(1 + k)^t}$$
 <p>$CF_{j,t}$ = cash flow in currency $j$; $S_{j,t}$ = expected exchange rate (home per $j$); $k$ = required return. Unfavourable conditions lower $CF$ and $S$ and raise $k$, so $V$ falls.</p>
 </div>
-<div class="tab-panel" data-panel="w">
+<div class="tab-panel" data-panel="w"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <p>A subsidiary expects GBP1,000,000 next year. At RM5.70/GBP and $k$ = 10%: PV = 5,700,000 ÷ 1.10 = RM<span class="num" data-check="1e6*5.70/1.10" data-dp="0">5,181,818</span>.</p>
 <p>A political shock: the expected rate falls to RM5.40 and $k$ rises to 12%. PV = 5,400,000 ÷ 1.12 = RM<span class="num" data-check="1e6*5.40/1.12" data-dp="0">4,821,429</span>, a fall of RM<span class="num" data-check="1e6*5.70/1.10-1e6*5.40/1.12" data-dp="0">360,390</span>.</p>
 </div>

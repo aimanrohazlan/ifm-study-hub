@@ -13,13 +13,13 @@ IFM.page('ch3-market', String.raw`<header class="page-header"><span class="eyebr
 <tr><td><strong>Client / retail</strong></td><td>MNCs, importers and exporters, money managers, individuals; central banks intervening</td><td>Petronas buying USD through its bank; BNM selling reserves to support the ringgit</td></tr></table>
 <p>By motive, participants are <strong>hedgers</strong> (reduce exposure), <strong>speculators</strong> (take positions for profit) and <strong>arbitrageurs</strong> (exploit price discrepancies).</p>
 </div>
-<div class="tab-panel" data-panel="t">
+<div class="tab-panel" data-panel="t"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span> The lecturer covers spot and forward; swaps come from past papers.</p>
 <table><tr><th>Type</th><th>Delivery</th><th>Use</th></tr>
 <tr><td><strong>Spot</strong></td><td>Near-immediate (normally two business days)</td><td>Settle current payments</td></tr>
 <tr><td><strong>Forward (outright)</strong></td><td>Rate agreed today, delivery on a future date</td><td>Hedge a known future payment or receipt</td></tr>
 <tr><td><strong>Swap</strong></td><td>A spot purchase combined with a forward sale (or the reverse)</td><td>Bank funding; rolling over positions</td></tr></table>
 </div>
-<div class="tab-panel" data-panel="c">
+<div class="tab-panel" data-panel="c"><p><span class="beyond" title="Not in your lecturer's slides. Source: past papers.">Beyond lecture slides · past papers</span></p>
 <p>A foreign-exchange trade has three components:</p>
 <ol><li><strong>The currency pair:</strong> base and quote currencies, e.g. USD/MYR.</li>
 <li><strong>The exchange rate (price):</strong> the bid or ask agreed between the counterparties.</li>

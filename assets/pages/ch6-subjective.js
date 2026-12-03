@@ -42,7 +42,7 @@ IFM.page('ch6-subjective', String.raw`<header class="page-header"><span class="e
 </div>
 
 <div class="q-block">
-<h3>Question 2 <span class="badge">10 marks</span></h3>
+<h3>Question 2 <span class="badge">10 marks</span></h3><p><span class="beyond" title="Not in your lecturer's slides. Source: reported exam.">Beyond lecture slides · reported exam</span> Break-even borrowing spot.</p>
 <p><strong>Seri Logistik Sdn Bhd</strong> needs USD500,000 of working capital. It can borrow ringgit at <strong>3.8%</strong> p.a. or US dollars at <strong>5.2%</strong> p.a. The spot rate is <strong>RM4.42/USD</strong>.</p>
 <div class="part"><p><strong>(a)</strong> Calculate the future spot rate at which the two loans break even for (i) a one-year loan and (ii) a six-month loan. <span class="badge">5 marks</span></p>
 <button class="reveal">Model answer</button><div class="reveal-body">

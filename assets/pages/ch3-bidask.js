@@ -19,7 +19,7 @@ $$\text{Spread \%} = \frac{\text{ask} - \text{bid}}{\text{ask}} \times 100$$
 <li>Sell EUR1,000: use the <strong>bid</strong>, so receive USD<span class="num" data-check="1000*1.25" data-dp="2">1,250.00</span>.</li>
 <li>Round-trip cost USD10; spread $= \frac{0.0100}{1.2600}$ = <span class="num" data-check="0.01/1.26*100" data-dp="2">0.79</span>%.</li></ul>
 </div>
-<div class="tab-panel" data-panel="cross">
+<div class="tab-panel" data-panel="cross"><p><span class="beyond" title="Not in your lecturer's slides. Source: textbook.">Beyond lecture slides · textbook</span></p>
 <p>When a cross rate is built from two quotes that each carry a spread, the spreads compound: the cross-rate spread is <strong>wider</strong> than either direct spread. Example: the implied cross <strong>bid</strong> uses both bids along the route, and the cross <strong>ask</strong> uses both asks. This is one reason triangular arbitrage profits shrink once spreads are included.</p>
 </div>
 </section>

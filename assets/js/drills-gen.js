@@ -25,7 +25,7 @@
 
   // ---------- registry ----------
   const defs = {}, list = [];
-  function def(d) { defs[d.id] = d; list.push({ id: d.id, title: d.title, chapter: d.chapter, focus: d.focus }); }
+  function def(d) { defs[d.id] = d; list.push({ id: d.id, title: d.title, chapter: d.chapter, focus: d.focus, ...(d.beyond ? { beyond: d.beyond } : {}) }); }
 
   /** Draw inputs until accept(p) holds (bounded). */
   function draw(R, build, accept) {
@@ -233,7 +233,7 @@
 
   // ---------- D8 Big Mac ----------
   def({
-    id: 'd8', title: 'Big Mac index (absolute PPP)', chapter: 4, focus: [],
+    id: 'd8', title: 'Big Mac index (absolute PPP)', beyond: 'past papers', chapter: 4, focus: [],
     inputs: R => draw(R, R => ({ pMY: R.range(11, 16, 2), pUS: R.range(4.5, 6, 2), S: myrUsd(R) }),
       p => Math.abs(p.pMY / p.pUS - p.S) / p.S >= 0.02),
     steps: p => [
@@ -318,7 +318,7 @@
     { home: 'USD', c: 'CAD', lo: 0.70, hi: 0.80, units: [50000, 100000] },
   ];
   def({
-    id: 'd12', title: 'Option profit: call/put, buyer/writer', chapter: 5, focus: [],
+    id: 'd12', title: 'Option profit: call/put, buyer/writer', beyond: 'past papers', chapter: 5, focus: [],
     inputs: R => draw(R, R => {
       const x = R.pick(OPT), K = R.range(x.lo, x.hi, 4);
       return { home: x.home, c: x.c, K, premium: R.range(0.005, 0.05, 3), spot: Number((K * (1 + R.range(0.5, 6, 2) / 100 * (R.next() < 0.5 ? -1 : 1))).toFixed(4)),
@@ -344,7 +344,7 @@
   // ---------- D13 number of contracts ----------
   const CON = [{ c: 'EUR', fut: 125000, opt: 62500, step: 10000 }, { c: 'GBP', fut: 62500, opt: 31250, step: 10000 }, { c: 'CAD', fut: 100000, opt: 50000, step: 10000 }, { c: 'JPY', fut: 12500000, opt: 6250000, step: 1000000 }, { c: 'AUD', fut: 100000, opt: 50000, step: 10000 }];
   def({
-    id: 'd13', title: 'How many futures or option contracts?', chapter: 5, focus: [],
+    id: 'd13', title: 'How many futures or option contracts?', beyond: 'past papers', chapter: 5, focus: [],
     inputs: R => { const x = R.pick(CON); return { ...x, exposure: R.int(5, 400) * x.step }; },
     steps: p => [
       { key: 'fut', label: `Futures contracts (size ${p.c}${num(p.fut, 0)})`, kind: 'count', unit: 'contracts', hint: 'Exposure ÷ contract size, rounded UP to fully cover.', calc: p => fx.contractsNeeded(p.exposure, p.fut) },
@@ -422,7 +422,7 @@
 
   // ---------- D16 break-even borrowing spot ----------
   def({
-    id: 'd16', title: 'Break-even spot for borrowing', chapter: 6, focus: [14, 15],
+    id: 'd16', title: 'Break-even spot for borrowing', beyond: 'reported exam', chapter: 6, focus: [14, 15],
     inputs: R => draw(R, R => {
       const S0 = myrUsd(R), t = R.pick([1, 1, 0.5]);
       const p = { S0, iHome: pctRate(R, 2, 7), iForeign: pctRate(R, 2, 8), t, P: R.int(10, 50) * 100000,
