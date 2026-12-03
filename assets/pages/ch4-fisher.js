@@ -17,6 +17,7 @@ $$1 + i = (1 + r)(1 + \pi^e)$$
 <tr><td>Week 5: r 2%, π 3%</td><td><span class="num" data-check="fx.fisherApprox(0.02,0.03)*100" data-dp="2">5.00</span>%</td><td><span class="num" data-check="fx.fisherExact(0.02,0.03)*100" data-dp="2">5.06</span>%</td></tr>
 <tr><td>Week 10: r 3%, π 4%</td><td><span class="num" data-check="fx.fisherApprox(0.03,0.04)*100" data-dp="2">7.00</span>%</td><td><span class="num" data-check="fx.fisherExact(0.03,0.04)*100" data-dp="2">7.12</span>%</td></tr></table>
 <p>The gap is the cross term $r \times \pi^e$. It matters more when rates are high.</p>
+<p>With a common real rate of 3%, Malaysia (π 4%) needs <span class="num" data-check="fx.fisherExact(0.03,0.04)*100" data-dp="2">7.12</span>% and the US (π 2%) needs <span class="num" data-check="fx.fisherExact(0.03,0.02)*100" data-dp="2">5.06</span>%. A 2 percentage point inflation gap gives a <span class="num" data-check="(fx.fisherExact(0.03,0.04)-fx.fisherExact(0.03,0.02))*100" data-dp="2">2.06</span> percentage point nominal rate gap. In practice nominal rates also carry sovereign and liquidity risk premiums, so the link holds only approximately.</p>
 </div>
 <div class="tab-panel" data-panel="ife">
 $$\frac{E(S_1) - S_0}{S_0} = \frac{1 + i_{home}}{1 + i_{foreign}} - 1 \approx i_{home} - i_{foreign}$$
