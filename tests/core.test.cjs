@@ -40,11 +40,11 @@ test('store.reset clears state', () => {
   assert.equal(fresh(mem).get('focus.3'), undefined);
 });
 
-test('pages(): 36 lessons, 21 chapter pages, 13 exam pages, unique ids', () => {
+test('pages(): 36 lessons, 21 chapter pages, 17 exam pages, unique ids', () => {
   const p = IFM.pages();
   assert.equal(p.filter(x => x.kind === 'lesson').length, 36);
   assert.equal(p.filter(x => ['notes', 'subjective', 'mcq'].includes(x.kind)).length, 21);
-  assert.equal(p.filter(x => x.kind === 'exam').length, 13);
+  assert.equal(p.filter(x => x.kind === 'exam').length, 17);
   assert.equal(new Set(p.map(x => x.id)).size, p.length);
 });
 
@@ -57,7 +57,7 @@ test('pages(): ch4-cia is lesson 3 of 7 in chapter 4', () => {
 
 test('pages(): exam ids are exactly as specified', () => {
   assert.deepEqual(IFM.pages().filter(x => x.kind === 'exam').map(x => x.id), [
-    'quick-start', 'focus-map', 'final-shape', 'refresher', 'mock-1', 'mock-2', 'mock-3', 'drills',
+    'quick-start', 'focus-map', 'final-shape', 'refresher', 'mock-1', 'mock-2', 'mock-3', 'pp-may23', 'pp-may24', 'pp-may25', 'pp-sep25', 'drills',
     'formulas', 'cheat-sheet', 'confusions', 'mcq', 'strategy',
   ]);
 });

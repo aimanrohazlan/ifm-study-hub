@@ -117,6 +117,6 @@
     if (p.id === 'quick-start') dashboard(sec);
     if (p.id === 'focus-map') focusMap(sec);
     if (p.id === 'formulas') formulas(sec);
-    if (p.id.startsWith('mock-')) mock(sec);
+    if (p.id.startsWith('mock-') || p.id.startsWith('pp-')) mock(sec);
   });
 })();
