@@ -96,8 +96,8 @@ a, button, summary, select, label[for], .tab { cursor: pointer; }
 @media print { .appbar, .lesson-bar { display: none !important; } }
 
 /* ---- bottom-right sidebar toggle (fixed, stays put while scrolling) ---- */
-.sidebar-fab { position: fixed; right: 18px; bottom: 18px; z-index: 45; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--panel); color: var(--ink-strong); box-shadow: 0 6px 20px rgba(15, 23, 42, .18); }
-.sidebar-fab:hover { color: var(--c); border-color: var(--c); }
+.sidebar-fab { position: fixed; right: 18px; bottom: 18px; z-index: 45; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff; background: #0f172a; color: #ffffff; box-shadow: 0 6px 20px rgba(15, 23, 42, .35); }
+.sidebar-fab:hover { background: var(--c); }
 .sidebar, .main { transition: transform .2s ease, margin-left .2s ease; }
 @media (min-width: 901px) {
   body.sidebar-collapsed .sidebar { transform: translateX(-100%); }
