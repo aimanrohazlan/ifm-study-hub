@@ -55,18 +55,19 @@
     if (!bar || bar._wired) return;
     bar._wired = true;
     const FULL = 3 * 3600;
-    let left = FULL, timer = null;
+    let left = FULL, timer = null, deadline = 0; // deadline: background tabs throttle intervals, so count real time
     const out = sec.querySelector('.mock-timer');
     const fmt = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     const show = () => { out.textContent = fmt(left); out.classList.toggle('low', left <= 15 * 60); };
     const stop = () => { if (timer) clearInterval(timer); timer = null; };
+    const tick = () => { left = Math.max(0, Math.round((deadline - Date.now()) / 1000)); show(); if (!left) stop(); };
     show();
     bar.addEventListener('click', e => {
       const b = e.target.closest('[data-mock]');
       if (!b) return;
       const a = b.dataset.mock;
-      if (a === 'start' && !timer) timer = setInterval(() => { left = Math.max(0, left - 1); show(); if (!left) stop(); }, 1000);
-      if (a === 'pause') stop();
+      if (a === 'start' && !timer && left) { deadline = Date.now() + left * 1000; timer = setInterval(tick, 500); }
+      if (a === 'pause' && timer) { tick(); stop(); }
       if (a === 'reset') { stop(); left = FULL; show(); }
       if (a === 'show' || a === 'hide') sec.querySelectorAll('details.answer').forEach(d => { d.open = a === 'show'; });
       if (a === 'show') IFM.renderMath(sec);

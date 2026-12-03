@@ -1,5 +1,14 @@
 # IFM Study Hub: Design
 
+> **Current state (updated 2026-12-03).** This document records the original design and is kept for history. Where it differs, the site and its tests are authoritative:
+> - **Lecturer slides only.** The final exam is set from the lecturer's slides, so the textbook (Eun, Resnick & Chuluun) slides, figures and textbook-only lessons were removed. The site has **36 lessons**, not 38.
+> - **CH7 "Past-paper extras" is kept.** Its two lessons cover topics that appear in past papers.
+> - **"Beyond lecture slides" labels.** Any lesson, section or drill whose content is not in the lecturer's slides carries an amber badge saying where it comes from (past papers or a reported exam question). `tests/beyond.test.cjs` checks these labels.
+> - **Styling.** All CSS is in `assets/css/main.css` (`ui-v2.css` was merged into it). Lesson blocks use a full tinted border instead of a coloured side or top stripe. Chapter-coloured text and fills use the contrast-safe `--c-ink` and `--c-fill` tokens.
+> - **Offline maths.** KaTeX is vendored in `assets/vendor/katex/`, so it no longer loads from a CDN.
+> - **Public copy.** The site published on GitHub Pages is built by `tools/make-public.mjs` and contains no lecturer slide images.
+
+
 **Date:** 2026-11-30
 **Course:** GEB3043 / GFB3043 International Financial Management (UTP)
 **Owner:** the student revising for the final exam (sole user, may share the link with classmates)

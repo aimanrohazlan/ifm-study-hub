@@ -24,6 +24,8 @@
         const s = document.createElement('script');
         s.src = 'assets/pages/' + id + '.js';
         s.onerror = () => { delete loads[id]; s.remove(); resolve(null); };
+        // Loaded but never called IFM.page (script error or wrong id): fail visibly instead of Loading forever.
+        s.onload = () => { if (IFM.pageHtml(id) === undefined) { delete loads[id]; resolve(null); } };
         document.head.append(s);
       });
     }
@@ -193,8 +195,18 @@
   IFM.go = id => { if (location.hash.slice(1) === id) route(); else location.hash = id; };
 
   // ---------- actions ----------
-  function openMenu() { $('#sidebar').classList.add('open'); $('#scrim').hidden = false; $('#menu-btn').setAttribute('aria-expanded', 'true'); }
-  function closeMenu() { $('#sidebar').classList.remove('open'); $('#scrim').hidden = true; $('#menu-btn').setAttribute('aria-expanded', 'false'); }
+  const phone = window.matchMedia('(max-width: 900px)');
+  /** Keep the bottom-right toggle's label and expanded state true to what the sidebar is doing now. */
+  function syncFab() {
+    const fab = $('#sidebar-fab');
+    if (!fab) return;
+    const shown = phone.matches ? $('#sidebar').classList.contains('open') : !document.body.classList.contains('sidebar-collapsed');
+    fab.setAttribute('aria-expanded', String(shown));
+    fab.setAttribute('aria-label', phone.matches ? (shown ? 'Close menu' : 'Open menu') : (shown ? 'Hide sidebar' : 'Show sidebar'));
+  }
+  phone.addEventListener('change', syncFab);
+  function openMenu() { $('#sidebar').classList.add('open'); $('#scrim').hidden = false; $('#menu-btn').setAttribute('aria-expanded', 'true'); syncFab(); }
+  function closeMenu() { $('#sidebar').classList.remove('open'); $('#scrim').hidden = true; $('#menu-btn').setAttribute('aria-expanded', 'false'); syncFab(); }
 
   let resetArmed = 0;
   const actions = {
@@ -220,10 +232,10 @@
     },
     menu() { $('#sidebar').classList.contains('open') ? closeMenu() : openMenu(); },
     // Phone: open/close the slide-out menu. Laptop: collapse/expand the fixed sidebar.
-    'sidebar-toggle'(btn) {
-      if (window.matchMedia('(max-width: 900px)').matches) { actions.menu(); return; }
-      const hidden = document.body.classList.toggle('sidebar-collapsed');
-      btn.setAttribute('aria-label', hidden ? 'Show sidebar' : 'Hide sidebar');
+    'sidebar-toggle'() {
+      if (phone.matches) { actions.menu(); return; }
+      document.body.classList.toggle('sidebar-collapsed');
+      syncFab();
     },
     'menu-close': closeMenu,
   };
@@ -274,6 +286,7 @@
   function init() {
     buildSidebar();
     buildSections();
+    syncFab();
     IFM.ready = true;
     route().then(() => setTimeout(preload, 1500));
   }

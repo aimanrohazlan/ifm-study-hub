@@ -8,6 +8,7 @@
     "slides": "node tools/render-slides.mjs"
   },
   "devDependencies": {
+    "katex": "^0.16.9",
     "node-html-parser": "^9.0.7",
     "pdfjs-dist": "^6.5.438",
     "puppeteer-core": "^25.19.0"

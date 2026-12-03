@@ -90,3 +90,21 @@ test('d5 premium sign agrees with the premium/discount choice; d6 profit equals 
     assert.equal(s.pd, s.prem > 0 ? 'premium' : 'discount', `d5#${seed}`);
   }
 });
+
+test('d9 is never degenerate: exact and approximate differ by at least 0.02 pp', () => {
+  for (let seed = 1; seed <= 5000; seed++) {
+    const s = Object.fromEntries(gen.make('d9', seed).steps.map(x => [x.key, x.answer]));
+    assert.ok(s.exact - s.approx >= 0.02, `d9#${seed}: diff ${s.exact - s.approx}`);
+  }
+});
+
+test('arbitrage legs are checked tightly enough that an error bigger than the profit is caught', () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    for (const id of ['d4', 'd6']) {
+      const m = gen.make(id, seed);
+      for (const st of m.steps.filter(x => x.kind === 'money' && x.key !== 'profit')) {
+        assert.equal(answer.check(st, String(st.answer + 50)).correct, false, `${id}#${seed} ${st.key} accepts +50`);
+      }
+    }
+  }
+});

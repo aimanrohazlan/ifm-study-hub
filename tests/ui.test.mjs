@@ -98,3 +98,44 @@ test('phone: bottom-right button opens and closes the menu and sits above the le
   assert.equal(await page.$eval('#sidebar', el => el.classList.contains('open')), false);
   await page.close();
 });
+
+test('bottom-right button tells screen readers what it will do (label + aria-expanded)', async () => {
+  const fab = page => page.$eval('#sidebar-fab', el => [el.getAttribute('aria-label'), el.getAttribute('aria-expanded')]);
+  const phone = await openSite({ width: 390, height: 844, hash: 'ch4-cia' });
+  await phone.page.waitForFunction(() => window.__rendered === 'ch4-cia');
+  assert.deepEqual(await fab(phone.page), ['Open menu', 'false']);
+  await phone.page.click('#sidebar-fab');
+  assert.deepEqual(await fab(phone.page), ['Close menu', 'true']);
+  await phone.page.close();
+  const desk = await openSite({ width: 1280, height: 800, hash: 'ch4-cia' });
+  await desk.page.waitForFunction(() => window.__rendered === 'ch4-cia');
+  assert.deepEqual(await fab(desk.page), ['Hide sidebar', 'true']);
+  await desk.page.click('#sidebar-fab');
+  assert.deepEqual(await fab(desk.page), ['Show sidebar', 'false']);
+  await desk.page.close();
+});
+
+test('chapter-coloured buttons keep white text at 4.5:1 or better, light and dark', async () => {
+  const { page } = await openSite({ width: 1280, height: 800, hash: 'quick-start' });
+  await page.waitForFunction(() => window.__rendered === 'quick-start');
+  for (const theme of ['light', 'dark']) {
+    const worst = await page.evaluate(theme => {
+      document.documentElement.dataset.theme = theme;
+      const lum = col => { const k = col.startsWith('color(') ? 1 : 255; const c = col.match(/[\d.]+/g).slice(0, 3).map(v => v / k).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+      const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      const probe = document.createElement('div'); document.body.append(probe);
+      let worst = 99;
+      for (const ch of [1, 2, 3, 4, 5, 6, 7].map(IFM.chapter)) {
+        probe.style.cssText = '--c:' + ch.color + ';color:var(--c-ink);background:var(--c-fill)';
+        const cs = getComputedStyle(probe), panel = getComputedStyle(document.body).getPropertyValue('--panel').trim();
+        worst = Math.min(worst, ratio(cs.backgroundColor, 'rgb(255,255,255)'));
+        const tmp = document.createElement('span'); tmp.style.color = panel; document.body.append(tmp);
+        worst = Math.min(worst, ratio(cs.color, getComputedStyle(tmp).color)); tmp.remove();
+      }
+      probe.remove();
+      return worst;
+    }, theme);
+    assert.ok(worst >= 4.5, theme + ' worst contrast ' + worst.toFixed(2));
+  }
+  await page.close();
+});

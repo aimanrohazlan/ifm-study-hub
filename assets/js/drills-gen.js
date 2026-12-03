@@ -133,9 +133,9 @@
         { key: 'route', label: 'Which loop makes money?', kind: 'choice', hint: 'Buy the currency where it is undervalued and sell it where it is overvalued: compare the quoted cross rate with the implied cross rate.',
           choices: [{ key: p.A + p.B, label: `USD → ${p.A} → ${p.B} → USD` }, { key: p.B + p.A, label: `USD → ${p.B} → ${p.A} → USD` }],
           calc: () => X + Y },
-        { key: 'leg1', label: `Leg 1: USD${num(p.amount, 0)} → ${X}`, kind: 'money', unit: X, hint: `Use the USD/${X} quote.`, calc: p => triConvert(p, p.amount, 'USD', X) },
-        { key: 'leg2', label: `Leg 2: ${X} → ${Y}`, kind: 'money', unit: Y, hint: `Use the ${p.A}/${p.B} quote; multiply or divide so the units cancel.`, calc: (p, a) => triConvert(p, a.leg1, X, Y) },
-        { key: 'leg3', label: `Leg 3: ${Y} → USD`, kind: 'money', unit: 'USD', hint: `Use the USD/${Y} quote.`, calc: (p, a) => triConvert(p, a.leg2, Y, 'USD') },
+        { key: 'leg1', label: `Leg 1: USD${num(p.amount, 0)} → ${X}`, kind: 'money', tol: 1, unit: X, hint: `Use the USD/${X} quote.`, calc: p => triConvert(p, p.amount, 'USD', X) },
+        { key: 'leg2', label: `Leg 2: ${X} → ${Y}`, kind: 'money', tol: 1, unit: Y, hint: `Use the ${p.A}/${p.B} quote; multiply or divide so the units cancel.`, calc: (p, a) => triConvert(p, a.leg1, X, Y) },
+        { key: 'leg3', label: `Leg 3: ${Y} → USD`, kind: 'money', tol: 1, unit: 'USD', hint: `Use the USD/${Y} quote.`, calc: (p, a) => triConvert(p, a.leg2, Y, 'USD') },
         { key: 'profit', label: 'Arbitrage profit', kind: 'money', unit: 'USD', hint: 'Final USD − starting USD.', calc: (p, a) => a.leg3 - p.amount },
       ];
     },
@@ -183,10 +183,10 @@
       return p;
     }, p => p.res.profit >= 0.0005 * p.amount && p.res.direction !== 'none'),
     steps: p => [
-      { key: 'home', label: `Invest USD${num(p.amount, 0)} in the US: value at maturity`, kind: 'money', unit: 'USD', hint: 'Amount × (1 + i_US·t).', calc: p => p.amount * (1 + p.iH * p.t) },
-      { key: 'fc', label: `Convert USD${num(p.amount, 0)} to ${p.c} at spot`, kind: 'money', unit: p.c, hint: `Amount ÷ (USD per ${p.c}).`, calc: p => p.amount / p.S },
-      { key: 'fcm', label: `${p.c} deposit at maturity`, kind: 'money', unit: p.c, hint: `${p.c} × (1 + i_${p.c}·t).`, calc: (p, a) => a.fc * (1 + p.iF * p.t) },
-      { key: 'back', label: 'Convert back at the forward rate', kind: 'money', unit: 'USD', hint: `${p.c} × forward (USD per ${p.c}).`, calc: (p, a) => a.fcm * p.F },
+      { key: 'home', label: `Invest USD${num(p.amount, 0)} in the US: value at maturity`, kind: 'money', tol: 1, unit: 'USD', hint: 'Amount × (1 + i_US·t).', calc: p => p.amount * (1 + p.iH * p.t) },
+      { key: 'fc', label: `Convert USD${num(p.amount, 0)} to ${p.c} at spot`, kind: 'money', tol: 1, unit: p.c, hint: `Amount ÷ (USD per ${p.c}).`, calc: p => p.amount / p.S },
+      { key: 'fcm', label: `${p.c} deposit at maturity`, kind: 'money', tol: 1, unit: p.c, hint: `${p.c} × (1 + i_${p.c}·t).`, calc: (p, a) => a.fc * (1 + p.iF * p.t) },
+      { key: 'back', label: 'Convert back at the forward rate', kind: 'money', tol: 1, unit: 'USD', hint: `${p.c} × forward (USD per ${p.c}).`, calc: (p, a) => a.fcm * p.F },
       { key: 'dir', label: 'So the arbitrageur should…', kind: 'choice', hint: 'Borrow in the currency whose covered route earns less; invest in the one that earns more.',
         choices: [{ key: 'foreign', label: `Borrow USD, invest in ${p.c} (covered)` }, { key: 'home', label: `Borrow ${p.c}, invest in USD (covered)` }],
         calc: p => (p.res.direction === 'invest-foreign' ? 'foreign' : 'home') },
@@ -252,7 +252,7 @@
   // ---------- D9 Fisher ----------
   def({
     id: 'd9', title: 'Fisher effect: approximate vs exact', chapter: 4, focus: [7, 8],
-    inputs: R => draw(R, R => ({ r: pctRate(R, 0.5, 4), inf: pctRate(R, 1, 6), i2: pctRate(R, 3, 10), inf2: pctRate(R, 1, 6) }), p => p.i2 > p.inf2 + 0.005),
+    inputs: R => draw(R, R => ({ r: pctRate(R, 0.5, 4), inf: pctRate(R, 1, 6), i2: pctRate(R, 3, 10), inf2: pctRate(R, 1, 6) }), p => p.i2 > p.inf2 + 0.005 && p.r * p.inf >= 0.0002), // r×π ≥ 0.02pp, or exact and approx are indistinguishable
     steps: p => [
       { key: 'approx', label: 'Approximate nominal rate', kind: 'pct', unit: '%', hint: 'i ≈ r + π.', calc: p => fx.fisherApprox(p.r, p.inf) * 100 },
       { key: 'exact', label: 'Exact nominal rate', kind: 'pct', unit: '%', hint: 'i = (1 + r)(1 + π) − 1.', calc: p => fx.fisherExact(p.r, p.inf) * 100 },
@@ -472,6 +472,7 @@
       a[s.key] = s.calc(p, a);
       const out = { key: s.key, label: s.label, kind: s.kind, unit: s.unit || '', hint: s.hint, answer: a[s.key] };
       if (s.choices) out.choices = s.choices;
+      if (s.tol != null) out.tol = s.tol;
       return out;
     });
     const res = { id, seed, scenarioHtml: d.scenario(p), steps, workingHtml: d.working(p, a) };

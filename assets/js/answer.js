@@ -17,7 +17,8 @@
     return { ok: true, value };
   }
 
-  function tolerance(kind, answer) {
+  function tolerance(kind, answer, step) {
+    if (step && step.tol != null) return step.tol; // per-step override, e.g. arbitrage legs
     if (kind === 'rate') return 0.0005;
     if (kind === 'money') return Math.max(Math.abs(answer) * 0.001, 1);
     if (kind === 'pct') return 0.01;
@@ -28,7 +29,7 @@
     if (step.kind === 'choice') return { correct: String(str) === String(step.answer) };
     const p = parse(str, step.kind);
     if (!p.ok) return { correct: false, message: p.message };
-    const tol = tolerance(step.kind, step.answer) + 1e-9;
+    const tol = tolerance(step.kind, step.answer, step) + 1e-9;
     const correct = Math.abs(p.value - step.answer) <= tol;
     if (!correct && step.kind === 'pct' && !/%/.test(String(str)) && Math.abs(p.value) < 1 &&
         Math.abs(step.answer) >= 1 && Math.abs(p.value * 100 - step.answer) <= tol) {
