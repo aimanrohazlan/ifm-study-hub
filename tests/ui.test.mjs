@@ -64,3 +64,37 @@ test('phone: main content uses the full screen width (app bar must not squeeze i
   assert.ok(w >= 385, `main is only ${w}px wide`);
   await page.close();
 });
+
+const fabBox = page => page.$eval('#sidebar-fab', el => { const r = el.getBoundingClientRect(); return { right: innerWidth - r.right, bottom: innerHeight - r.bottom, pos: getComputedStyle(el).position }; });
+const sidebarRight = page => page.$eval('#sidebar', el => el.getBoundingClientRect().right);
+
+test('desktop: bottom-right button hides and shows the sidebar and stays put while scrolling', async () => {
+  const { page, errors } = await openSite({ width: 1280, height: 800, hash: 'ch4-cia' });
+  await page.waitForFunction(() => window.__rendered === 'ch4-cia');
+  let b = await fabBox(page);
+  assert.equal(b.pos, 'fixed'); assert.ok(b.right <= 30 && b.bottom <= 30, JSON.stringify(b));
+  assert.ok(await sidebarRight(page) > 0);
+  await page.click('#sidebar-fab');
+  await page.waitForFunction(() => document.getElementById('sidebar').getBoundingClientRect().right <= 0);
+  assert.equal(await page.$eval('#main', el => parseFloat(getComputedStyle(el).marginLeft)), 0);
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  b = await fabBox(page);
+  assert.ok(b.right <= 30 && b.bottom <= 30, 'button moved after scrolling: ' + JSON.stringify(b));
+  await page.click('#sidebar-fab');
+  await page.waitForFunction(() => document.getElementById('sidebar').getBoundingClientRect().right > 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('phone: bottom-right button opens and closes the menu and sits above the lesson bar', async () => {
+  const { page } = await openSite({ width: 390, height: 844, hash: 'ch4-cia' });
+  await page.waitForFunction(() => window.__rendered === 'ch4-cia');
+  const fabTop = await page.$eval('#sidebar-fab', el => el.getBoundingClientRect().bottom);
+  const barTop = await page.$eval('#lesson-bar', el => el.getBoundingClientRect().top);
+  assert.ok(fabTop <= barTop, `button (${fabTop}) overlaps lesson bar (${barTop})`);
+  await page.click('#sidebar-fab');
+  assert.equal(await page.$eval('#sidebar', el => el.classList.contains('open')), true);
+  await page.click('#sidebar-fab');
+  assert.equal(await page.$eval('#sidebar', el => el.classList.contains('open')), false);
+  await page.close();
+});

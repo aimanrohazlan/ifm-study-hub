@@ -219,6 +219,12 @@
       updateProgress();
     },
     menu() { $('#sidebar').classList.contains('open') ? closeMenu() : openMenu(); },
+    // Phone: open/close the slide-out menu. Laptop: collapse/expand the fixed sidebar.
+    'sidebar-toggle'(btn) {
+      if (window.matchMedia('(max-width: 900px)').matches) { actions.menu(); return; }
+      const hidden = document.body.classList.toggle('sidebar-collapsed');
+      btn.setAttribute('aria-label', hidden ? 'Show sidebar' : 'Hide sidebar');
+    },
     'menu-close': closeMenu,
   };
 
